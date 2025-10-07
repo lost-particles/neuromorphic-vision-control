@@ -1,7 +1,7 @@
 experiment: Benchmarking
 
 data:
-    path: ../datasets/sr_dataset_train
+    path: data/sr_dataset_gt/sr_dataset_train
     mode: time  # events/time
     window: 0.005  # events/time
     passes_loss: 5
@@ -10,7 +10,8 @@ data:
     crop: Null  # after downsampling
     downsample: 1  # only applied to corner crops
     bin_max_events: Null  # per corner
-    cache: True
+    cache: False
+    cache_suffix: ""
 
 model:
     name: SpikingRec4ptNet

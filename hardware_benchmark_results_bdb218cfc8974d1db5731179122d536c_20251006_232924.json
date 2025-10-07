@@ -1,0 +1,92 @@
+{
+  "run_id": "bdb218cfc8974d1db5731179122d536c",
+  "timestamp": "2025-10-06T23:29:24.585909",
+  "hardware_info": {
+    "cpu": "8 cores",
+    "memory": "16.0 GB",
+    "platform": "posix",
+    "python_version": "3.9.23 | packaged by conda-forge | (main, Jun  4 2025, 18:02:02) \n[Clang 18.1.8 ]",
+    "gpu": "None",
+    "cuda_version": "N/A"
+  },
+  "benchmarks": {
+    "loihi": {
+      "hardware": "Intel Loihi (Simulated)",
+      "quantization": {
+        "weights_quantized": 8,
+        "thresholds_quantized": 4,
+        "leaks_quantized": 8,
+        "quantization_time": 0.1036520004272461
+      },
+      "performance": {
+        "mean_inference_time": 0.0066829252243041995,
+        "std_inference_time": 0.0006448497789487117,
+        "fps": 149.63507243253886,
+        "memory_usage_mb": 0
+      },
+      "precision": {
+        "weight_bits": 6,
+        "threshold_bits": 17,
+        "leak_bits": 12
+      }
+    },
+    "jetson_nano": {
+      "hardware": "Jetson Nano (Simulated)",
+      "optimization": {
+        "mixed_precision": true,
+        "int8_quantized": 8,
+        "optimization_time": 0.0003829002380371094
+      },
+      "performance": {
+        "mean_inference_time": 0.006594281196594238,
+        "std_inference_time": 0.0005705032996825417,
+        "fps": 151.64655103219926,
+        "memory_usage_mb": 0
+      },
+      "constraints": {
+        "max_memory_mb": 4096,
+        "precision": "FP16/INT8"
+      }
+    },
+    "gpu": {
+      "hardware": "High-end GPU (Simulated)",
+      "optimization": {
+        "mixed_precision": true,
+        "batch_processing": true,
+        "batch_size": 4,
+        "optimization_time": 3.933906555175781e-05
+      },
+      "performance": {
+        "mean_inference_time": 0.01286214828491211,
+        "std_inference_time": 0.0008079047349690842,
+        "fps": 77.74750981319706,
+        "throughput": 310.9900392527882,
+        "memory_usage_mb": 0
+      },
+      "features": {
+        "tensorrt_ready": true,
+        "precision": "FP16/FP32"
+      }
+    },
+    "cpu": {
+      "hardware": "CPU (Optimized)",
+      "optimization": {
+        "int8_quantized": 8,
+        "threading": true,
+        "threads": 4,
+        "optimization_time": 0.00036787986755371094
+      },
+      "performance": {
+        "mean_inference_time": 0.007487587928771973,
+        "std_inference_time": 0.0012875296073304727,
+        "fps": 133.55435816084076,
+        "memory_usage_mb": 0
+      },
+      "features": {
+        "vectorization": true,
+        "cache_optimization": true,
+        "precision": "INT8/FP32"
+      }
+    }
+  }
+}

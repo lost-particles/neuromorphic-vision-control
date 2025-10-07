@@ -1,3 +1,36 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neuromorphic-vision-control"
+version = "1.0.0"
+description = "Fully Neuromorphic Vision-to-Control Pipeline for Autonomous Drone Flight"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "Your Name", email = "your.email@example.com"},
+]
+keywords = ["neuromorphic", "spiking-neural-networks", "computer-vision", "autonomous-drones", "event-cameras"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Image Processing",
+]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/neuromorphic-vision-control"
+Repository = "https://github.com/yourusername/neuromorphic-vision-control"
+Documentation = "https://github.com/yourusername/neuromorphic-vision-control#readme"
+"Bug Tracker" = "https://github.com/yourusername/neuromorphic-vision-control/issues"
+
 [tool.black]
 line-length = 120
 include = '\.pyi?$'

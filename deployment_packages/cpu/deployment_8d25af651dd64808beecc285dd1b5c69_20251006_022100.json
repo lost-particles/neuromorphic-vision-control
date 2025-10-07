@@ -1,0 +1,105 @@
+{
+  "config": {
+    "optimizer": {
+      "name": "Adam",
+      "lr": 0.001
+    },
+    "distortion": {
+      "undistort": true,
+      "fx": 208.2445,
+      "fy": 208.381,
+      "xc": 90.0,
+      "yc": 90.0,
+      "dist_coeff": [
+        -0.4344,
+        0.1873,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "loss": {
+      "flow_scaling": 32,
+      "flow_temp_reg": 0.1,
+      "clip_grad": 100.0
+    },
+    "prev_runid": "",
+    "vis": {
+      "bars": true,
+      "verbose": true,
+      "enabled": false,
+      "px": 400,
+      "store_grads": false,
+      "ground_truth": true,
+      "store": false,
+      "activity": false
+    },
+    "loader": {
+      "resolution": [
+        180,
+        180
+      ],
+      "batch_size": 1,
+      "augment": [],
+      "gpu": 0,
+      "seed": 0,
+      "n_epochs": 1,
+      "augment_prob": []
+    },
+    "model": {
+      "name": "SpikingRec4ptNet",
+      "activations": [
+        "arctanspike",
+        "arctanspike"
+      ],
+      "final_activation": null,
+      "final_bias": true,
+      "final_w_scale": 0.01,
+      "spiking_neuron": {
+        "leak_i": [
+          -2.0,
+          0.1
+        ],
+        "leak_v": [
+          -2.0,
+          0.1
+        ],
+        "thresh": [
+          1.0,
+          0.1
+        ],
+        "learn_leak": true,
+        "learn_thresh": true,
+        "hard_reset": true,
+        "delay": false,
+        "share_params": true,
+        "weights_bits": 6,
+        "self_rnn": false
+      }
+    },
+    "experiment": "Default",
+    "data": {
+      "mode": "time",
+      "window": 0.005,
+      "path": "data/sr_dataset_gt/sr_dataset_test",
+      "passes_loss": 5,
+      "passes_bptt": 1,
+      "voxel": null,
+      "crop": 8,
+      "downsample": 16,
+      "bin_max_events": 5,
+      "cache": false,
+      "cache_suffix": ""
+    }
+  },
+  "optimizations": {
+    "quantization": "int8",
+    "batch_size": 1,
+    "max_fps": 30,
+    "memory_optimization": true,
+    "cpu_optimization": true
+  },
+  "target_hardware": "cpu",
+  "deployment_time": "2025-10-06T02:21:00.857026",
+  "model_path": "deployment_packages/cpu/model_8d25af651dd64808beecc285dd1b5c69.pth"
+}

@@ -1,0 +1,236 @@
+# Real-time Control Configuration
+# Configuration for the neuromorphic vision-to-control pipeline
+
+# Model Configuration
+model:
+  path: "models/trained_model.pth"
+  type: "SpikingRec4ptNet"  # or "LoihiRec4ptNet"
+  device: "auto"  # "auto", "cpu", "cuda"
+
+# Control Parameters
+control:
+  frequency: 30.0  # Hz
+  vision_frequency: 30.0  # Hz
+  simulation_frequency: 30.0  # Hz
+  
+  # Control limits
+  max_velocity: 2.0  # m/s
+  max_angular_velocity: 1.0  # rad/s
+  max_thrust: 1.0  # normalized [0, 1]
+  min_thrust: 0.1  # normalized [0, 1]
+  max_roll_pitch: 0.3  # rad (about 17 degrees)
+  max_yaw_rate: 1.0  # rad/s
+
+# Sensor Configuration
+sensor:
+  size: [180, 240]  # [height, width]
+  focal_length: 208.0  # pixels
+  cx: 120.0  # principal point x
+  cy: 90.0   # principal point y
+
+# Safety Parameters
+safety:
+  max_altitude: 5.0  # meters
+  min_altitude: 0.1  # meters
+  emergency_landing_threshold: 0.1  # meters
+  velocity_safety_margin: 1.5  # multiplier
+  angular_velocity_safety_margin: 1.5  # multiplier
+
+# Visualization
+visualization:
+  enabled: true
+  update_interval: 100  # milliseconds
+  max_data_points: 1000
+  plot_size: [12, 8]  # [width, height] in inches
+  
+  # Plot configuration
+  plots:
+    control_commands:
+      enabled: true
+      title: "Control Commands"
+      ylabel: "Value"
+      legend: true
+      grid: true
+    
+    position:
+      enabled: true
+      title: "Position"
+      ylabel: "Position (m)"
+      legend: true
+      grid: true
+    
+    velocity:
+      enabled: true
+      title: "Velocity"
+      ylabel: "Velocity (m/s)"
+      legend: true
+      grid: true
+    
+    trajectory_3d:
+      enabled: true
+      title: "3D Trajectory"
+      xlabel: "X (m)"
+      ylabel: "Y (m)"
+      zlabel: "Z (m)"
+      legend: true
+
+# Data Recording
+recording:
+  enabled: true
+  max_records: 1000
+  save_format: "json"  # "json", "csv", "h5"
+  auto_save: true
+  save_interval: 60.0  # seconds
+
+# Flight Scenarios
+scenarios:
+  hover:
+    name: "Hover"
+    description: "Maintain hover position"
+    duration: 10.0  # seconds
+    control_mode: "hover"
+    
+  translation:
+    name: "Translation"
+    description: "Move to target position"
+    duration: 5.0  # seconds
+    control_mode: "translation"
+    target_position: [1.0, 0.0, 1.5]  # [x, y, z] in meters
+    
+  rotation:
+    name: "Rotation"
+    description: "Rotate to target yaw"
+    duration: 3.0  # seconds
+    control_mode: "rotation"
+    target_yaw: 1.57  # radians (90 degrees)
+    
+  landing:
+    name: "Landing"
+    description: "Land at origin"
+    duration: 5.0  # seconds
+    control_mode: "translation"
+    target_position: [0.0, 0.0, 0.0]  # [x, y, z] in meters
+
+# Performance Monitoring
+performance:
+  enabled: true
+  log_frequency: 1.0  # Hz
+  stats_window: 10.0  # seconds
+  
+  # Performance thresholds
+  thresholds:
+    min_control_frequency: 25.0  # Hz
+    max_control_latency: 0.1  # seconds
+    min_vision_frequency: 25.0  # Hz
+    max_vision_latency: 0.1  # seconds
+
+# Logging
+logging:
+  level: "INFO"  # "DEBUG", "INFO", "WARNING", "ERROR"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/realtime_control.log"
+  max_size: 10  # MB
+  backup_count: 5
+
+# Hardware-specific settings
+hardware:
+  # CPU settings
+  cpu:
+    num_threads: 4
+    enable_mkl: true
+    
+  # GPU settings
+  gpu:
+    memory_fraction: 0.8
+    allow_growth: true
+    
+  # Jetson Nano settings
+  jetson_nano:
+    power_mode: "MAXN"  # "MAXN", "MAXP", "MAXQ"
+    gpu_freq: 921600000  # Hz
+    emc_freq: 1600000000  # Hz
+    
+  # Loihi settings
+  loihi:
+    chip_id: 0
+    core_id: 0
+    num_cores: 128
+
+# Advanced Control Parameters
+advanced_control:
+  # PID controller gains
+  pid:
+    roll:
+      kp: 2.0
+      ki: 0.1
+      kd: 0.5
+    pitch:
+      kp: 2.0
+      ki: 0.1
+      kd: 0.5
+    yaw:
+      kp: 1.0
+      ki: 0.0
+      kd: 0.2
+    thrust:
+      kp: 1.5
+      ki: 0.2
+      kd: 0.3
+  
+  # Optical flow processing
+  optical_flow:
+    temporal_filtering: true
+    filter_window: 5
+    median_filter: true
+    outlier_rejection: true
+    outlier_threshold: 3.0
+  
+  # Control blending
+  control_blending:
+    translation_weight: 0.7
+    rotation_weight: 0.3
+    flow_weight: 0.8
+    position_weight: 0.2
+
+# Simulation Parameters
+simulation:
+  # Quadrotor dynamics
+  dynamics:
+    mass: 1.0  # kg
+    inertia: [0.1, 0.1, 0.2]  # [Ixx, Iyy, Izz] kg*m^2
+    arm_length: 0.25  # m
+    prop_radius: 0.1  # m
+    max_thrust: 20.0  # N per motor
+    
+  # Environment
+  environment:
+    gravity: 9.81  # m/s^2
+    air_density: 1.225  # kg/m^3
+    wind_speed: 0.0  # m/s
+    wind_direction: 0.0  # radians
+    
+  # Noise models
+  noise:
+    position: 0.01  # m standard deviation
+    velocity: 0.01  # m/s standard deviation
+    attitude: 0.01  # rad standard deviation
+    angular_velocity: 0.01  # rad/s standard deviation
+    optical_flow: 0.1  # pixels/frame standard deviation
+
+# Debugging and Testing
+debug:
+  enabled: false
+  save_intermediate_results: false
+  output_dir: "debug_output"
+  
+  # Test parameters
+  test:
+    generate_test_data: false
+    test_duration: 10.0  # seconds
+    test_scenarios: ["hover", "translation"]
+    
+  # Profiling
+  profiling:
+    enabled: false
+    profile_functions: ["process_optical_flow", "generate_control_command"]
+    output_file: "profile_results.prof"

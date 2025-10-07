@@ -1,0 +1,4 @@
+{
+  "loihi_parameters": {
+    "encoder_unet.encoders.0.recurrent_block.leak_i_f": {
+      "data": 

@@ -1,0 +1,61 @@
+{
+  "run_id": "8d25af651dd64808beecc285dd1b5c69",
+  "timestamp": "2025-10-06T02:21:13.021987",
+  "hardware_info": {
+    "cpu": "8 cores, 3204 MHz",
+    "memory": "16.0 GB",
+    "platform": "darwin",
+    "python_version": "3.9.23",
+    "gpu": "None",
+    "cuda_version": "N/A"
+  },
+  "benchmarks": {
+    "inference_speed": {
+      "mean": 0.0011344385147094727,
+      "median": 0.0008466243743896484,
+      "std": 0.000719140613790323,
+      "min": 0.0006320476531982422,
+      "max": 0.005091190338134766,
+      "fps": 881.4933440937501,
+      "iterations": 100
+    },
+    "memory_usage": {
+      "baseline_memory_mb": 291.96875,
+      "mean_usage_mb": 0.00125,
+      "max_usage_mb": 0.109375,
+      "std_usage_mb": 0.09464075132428149,
+      "iterations": 50
+    },
+    "batch_processing": {
+      "1": {
+        "mean_inference_time": 0.000951695442199707,
+        "fps": 1050.7563193626777,
+        "throughput": 1050.7563193626777,
+        "status": "success"
+      },
+      "2": {
+        "error": "The size of tensor a (8) must match the size of tensor b (4) at non-singleton dimension 0",
+        "status": "failed"
+      },
+      "4": {
+        "error": "The size of tensor a (16) must match the size of tensor b (4) at non-singleton dimension 0",
+        "status": "failed"
+      },
+      "8": {
+        "error": "The size of tensor a (32) must match the size of tensor b (4) at non-singleton dimension 0",
+        "status": "failed"
+      }
+    },
+    "spiking_activity": {
+      "mean_spike_rate": 0.000703125,
+      "median_spike_rate": 0.0,
+      "std_spike_rate": 0.0025064527676861206,
+      "min_spike_rate": 0.0,
+      "max_spike_rate": 0.015625,
+      "iterations": 100
+    },
+    "real_world_scenario": {
+      "error": "'device'"
+    }
+  }
+}
